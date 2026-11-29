@@ -6,6 +6,10 @@ struct RoundedScreenshotApp: App {
     @State private var model = AppModel()
     @AppStorage(AppearancePreference.storageKey) private var appearance = AppearancePreference.system
 
+    init() {
+        _ = AppLanguage.atLaunch
+    }
+
     var body: some Scene {
         Window(AppInfo.name, id: "main") {
             ContentView()

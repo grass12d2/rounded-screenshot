@@ -42,7 +42,7 @@ struct ContentView: View {
 
     private var subtitle: String {
         let count = model.items.count
-        return count == 0 ? "" : "\(count) \(count == 1 ? "image" : "images")"
+        return count == 0 ? "" : String(localized: "\(count) images")
     }
 
     @ToolbarContentBuilder
@@ -71,7 +71,9 @@ struct ContentView: View {
             } else {
                 Button("Process", systemImage: "wand.and.sparkles") { model.process() }
                     .prominentButtonStyle()
-                    .help(model.canProcess ? "Round the corners of all queued images (⌘↩)" : "Add images to the queue to process them")
+                    .help(model.canProcess
+                        ? String(localized: "Round the corners of all queued images (⌘↩)")
+                        : String(localized: "Add images to the queue to process them"))
                     .disabled(!model.canProcess)
             }
         }
@@ -82,7 +84,7 @@ struct ContentView: View {
 
         ToolbarItem(placement: .primaryAction) {
             Button("Inspector", systemImage: "sidebar.trailing") { showInspector.toggle() }
-                .help(showInspector ? "Hide preview and settings" : "Show preview and settings")
+                .help(showInspector ? String(localized: "Hide preview and settings") : String(localized: "Show preview and settings"))
         }
     }
 }

@@ -94,10 +94,11 @@ struct StatusBarView: View {
     }
 
     private func summaryText(_ batch: BatchSummary) -> String {
-        let done = "\(batch.completed) \(batch.completed == 1 ? "image" : "images") rounded"
-        let failed = batch.failed > 0 ? ", \(batch.failed) failed" : ""
-        let remaining = model.queuedCount > 0 ? " · \(model.queuedCount) still queued" : ""
-        return (batch.wasStopped ? "Stopped. " : "Done. ") + done + failed + remaining
+        var text = batch.wasStopped ? String(localized: "Stopped.") : String(localized: "Done.")
+        text += " " + String(localized: "\(batch.completed) images rounded")
+        if batch.failed > 0 { text += String(localized: ", \(batch.failed) failed") }
+        if model.queuedCount > 0 { text += " · " + String(localized: "\(model.queuedCount) still queued") }
+        return text
     }
 
     @ViewBuilder
@@ -107,7 +108,7 @@ struct StatusBarView: View {
                 .foregroundStyle(.secondary)
         } else {
             let queued = model.queuedCount
-            Text(queued == 0 ? "Nothing left to process" : "\(queued) ready to process")
+            Text(queued == 0 ? String(localized: "Nothing left to process") : String(localized: "\(queued) ready to process"))
                 .foregroundStyle(.secondary)
             if model.failedCount > 0 {
                 Text("· \(model.failedCount) failed")
@@ -116,7 +117,8 @@ struct StatusBarView: View {
         }
         Spacer()
         Label(
-            model.outputFolder.map { "Saving to \($0.lastPathComponent)" } ?? "Saving next to originals",
+            model.outputFolder.map { String(localized: "Saving to \($0.lastPathComponent)") }
+                ?? String(localized: "Saving next to originals"),
             systemImage: model.outputFolder == nil ? "arrow.uturn.down" : "folder"
         )
         .foregroundStyle(.secondary)

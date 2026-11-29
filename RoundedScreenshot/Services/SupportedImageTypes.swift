@@ -24,7 +24,7 @@ enum SupportedImageTypes {
     }
 
     static func displayName(for typeIdentifier: String) -> String {
-        guard let type = UTType(typeIdentifier) else { return "Image" }
+        guard let type = UTType(typeIdentifier) else { return String(localized: "Image") }
         switch type {
         case .png: return "PNG"
         case .jpeg: return "JPEG"
@@ -34,7 +34,7 @@ enum SupportedImageTypes {
         case .bmp: return "BMP"
         case .gif: return "GIF"
         case .webP: return "WebP"
-        default: return type.preferredFilenameExtension?.uppercased() ?? "Image"
+        default: return type.preferredFilenameExtension?.uppercased() ?? String(localized: "Image")
         }
     }
 }

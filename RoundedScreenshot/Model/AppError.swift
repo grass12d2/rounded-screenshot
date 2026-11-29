@@ -19,31 +19,31 @@ enum AppError: LocalizedError, Equatable, Sendable {
     var errorDescription: String? {
         switch self {
         case .fileMissing:
-            "The file no longer exists. It may have been moved or deleted."
+            String(localized: "The file no longer exists. It may have been moved or deleted.")
         case .readPermissionDenied:
-            "Rounded Screenshot doesn’t have permission to read this file."
+            String(localized: "Rounded Screenshot doesn’t have permission to read this file.")
         case .unsupportedFormat:
-            "This file type isn’t supported. Use \(SupportedImageTypes.displayList)."
+            String(localized: "This file type isn’t supported. Use \(SupportedImageTypes.displayList).")
         case .unreadableImage:
-            "The image couldn’t be read. The file may be damaged."
+            String(localized: "The image couldn’t be read. The file may be damaged.")
         case .imageTooLarge:
-            "This image is too large to process."
+            String(localized: "This image is too large to process.")
         case .insufficientMemory:
-            "There isn’t enough memory to process this image."
+            String(localized: "There isn’t enough memory to process this image.")
         case .processingFailed:
-            "The image couldn’t be processed."
+            String(localized: "The image couldn’t be processed.")
         case .outputFolderUnavailable:
-            "The output folder is unavailable. It may have been moved, deleted, or disconnected."
+            String(localized: "The output folder is unavailable. It may have been moved, deleted, or disconnected.")
         case .writePermissionDenied:
-            "Rounded Screenshot doesn’t have permission to save files in the output folder."
+            String(localized: "Rounded Screenshot doesn’t have permission to save files in the output folder.")
         case .readOnlyVolume:
-            "The output folder is on a read-only disk."
+            String(localized: "The output folder is on a read-only disk.")
         case .diskFull:
-            "There isn’t enough disk space to save the image."
+            String(localized: "There isn’t enough disk space to save the image.")
         case .noAvailableFilename:
-            "No free file name could be found in the output folder."
+            String(localized: "No free file name could be found in the output folder.")
         case .exportFailed:
-            "The PNG file couldn’t be saved."
+            String(localized: "The PNG file couldn’t be saved.")
         }
     }
 

@@ -3,7 +3,7 @@
 A native macOS app that rounds the corners of screenshots and other images, with transparent corners, in batches.
 
 - Developer: Grass
-- Version: 1.0
+- Version: 1.1
 - Repository: https://github.com/grass12d2/rounded-screenshot
 
 ## Features
@@ -38,8 +38,20 @@ A native macOS app that rounds the corners of screenshots and other images, with
   - can retry failed items;
   - ends with a summary and Show in Finder, which works even when outputs are spread over several folders.
 - Light, Dark or System appearance, chosen in Settings (⌘,).
+- Choose the app's language in Settings (⌘,), independently of macOS. The app restarts to apply it. "System Default" follows the language order in System Settings.
 
 All processing happens on your Mac. The app makes no network requests and has no telemetry. The only link it opens is the repository, from the About window or the Help menu.
+
+## Languages
+
+| Language | Code |
+| --- | --- |
+| English | `en` |
+| Русский (Russian) | `ru` |
+| 简体中文 (Simplified Chinese) | `zh-Hans` |
+| Tiếng Việt (Vietnamese) | `vi` |
+
+All strings live in the String Catalog `RoundedScreenshot/Localizable.xcstrings`. To add a language, add it in the catalog in Xcode and translate every string, then add its code to `AppLanguage` in `RoundedScreenshot/Model/AppInfo.swift`.
 
 ## Requirements
 

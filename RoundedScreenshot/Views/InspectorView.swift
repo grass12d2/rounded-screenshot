@@ -75,8 +75,8 @@ private struct PreviewPane: View {
                     .padding(12)
                     .accessibilityElement()
                     .accessibilityLabel(showOriginal
-                        ? "Original \(item.fileName)"
-                        : "\(item.fileName) with \(radius) pixel rounded corners")
+                        ? String(localized: "Original \(item.fileName)")
+                        : String(localized: "\(item.fileName) with \(radius) pixel rounded corners"))
             } else if item.info == nil || failedToLoad {
                 placeholder("Preview Unavailable", systemImage: "exclamationmark.triangle",
                             detail: item.error?.localizedDescription)
@@ -85,11 +85,11 @@ private struct PreviewPane: View {
             }
         } else {
             placeholder("No Image Selected", systemImage: "photo",
-                        detail: "Select an image in the queue to preview it.")
+                        detail: String(localized: "Select an image in the queue to preview it."))
         }
     }
 
-    private func placeholder(_ title: String, systemImage: String, detail: String?) -> some View {
+    private func placeholder(_ title: LocalizedStringKey, systemImage: String, detail: String?) -> some View {
         VStack(spacing: 6) {
             Image(systemName: systemImage)
                 .font(.title2)
@@ -112,10 +112,10 @@ private struct PreviewPane: View {
         var lines = ["\(info.pixelWidth) × \(info.pixelHeight) px · \(info.formatName)"]
         let effective = RoundedCornerRenderer.clampedRadius(Double(radius), width: info.pixelWidth, height: info.pixelHeight)
         if Int(effective) < radius {
-            lines.append("Radius limited to \(Int(effective)) px for this image.")
+            lines.append(String(localized: "Radius limited to \(Int(effective)) px for this image."))
         }
         if info.isAnimatedGIF {
-            lines.append("Animated GIF: only the first frame is exported.")
+            lines.append(String(localized: "Animated GIF: only the first frame is exported."))
         }
         return lines.joined(separator: "\n")
     }
@@ -244,11 +244,11 @@ private struct OutputControl: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(model.outputFolder.map { "Output folder: \($0.lastPathComponent)" }
-                ?? "Output: next to each original image")
+            .accessibilityLabel(model.outputFolder.map { String(localized: "Output folder: \($0.lastPathComponent)") }
+                ?? String(localized: "Output: next to each original image"))
 
             HStack {
-                Button(model.outputFolder == nil ? "Choose Folder…" : "Change…") { model.chooseOutputFolder() }
+                Button(model.outputFolder == nil ? String(localized: "Choose Folder…") : String(localized: "Change…")) { model.chooseOutputFolder() }
                     .help("Save all rounded images into one folder (⌥⌘O)")
                 if model.outputFolder != nil {
                     Button("Use Original Folders") { model.setOutputFolder(nil) }

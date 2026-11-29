@@ -105,9 +105,9 @@ final class AppModel {
 
     func chooseOutputFolder() {
         let panel = NSOpenPanel()
-        panel.title = "Choose Output Folder"
-        panel.prompt = "Choose"
-        panel.message = "Rounded images will be saved in this folder."
+        panel.title = String(localized: "Choose Output Folder")
+        panel.prompt = String(localized: "Choose")
+        panel.message = String(localized: "Rounded images will be saved in this folder.")
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
@@ -120,8 +120,8 @@ final class AppModel {
 
     func presentAddImages() {
         let panel = NSOpenPanel()
-        panel.title = "Add Images"
-        panel.prompt = "Add"
+        panel.title = String(localized: "Add Images")
+        panel.prompt = String(localized: "Add")
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = true
@@ -131,9 +131,9 @@ final class AppModel {
 
     func presentAddFolder() {
         let panel = NSOpenPanel()
-        panel.title = "Add Folder"
-        panel.prompt = "Add"
-        panel.message = "Supported images in the selected folders and their subfolders will be added."
+        panel.title = String(localized: "Add Folder")
+        panel.prompt = String(localized: "Add")
+        panel.message = String(localized: "Supported images in the selected folders and their subfolders will be added.")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
@@ -197,17 +197,15 @@ final class AppModel {
     }
 
     static func notice(added: Int, unsupported: Int, duplicates: Int, previousOutputs: Int, inaccessible: Int) -> String? {
+        // Plural forms live in Localizable.xcstrings.
         var parts: [String] = []
-        func plural(_ n: Int, _ singular: String, _ pluralForm: String) -> String {
-            "\(n) \(n == 1 ? singular : pluralForm)"
-        }
-        if unsupported > 0 { parts.append(plural(unsupported, "unsupported file", "unsupported files")) }
-        if duplicates > 0 { parts.append(plural(duplicates, "file already in the queue", "files already in the queue")) }
-        if previousOutputs > 0 { parts.append(plural(previousOutputs, "already rounded image", "already rounded images")) }
-        if inaccessible > 0 { parts.append(plural(inaccessible, "unreadable item", "unreadable items")) }
-        guard !parts.isEmpty else { return added == 0 ? "No supported images were found." : nil }
-        let prefix = added == 0 ? "No images added. Skipped " : "Skipped "
-        return prefix + ListFormatter.localizedString(byJoining: parts) + "."
+        if unsupported > 0 { parts.append(String(localized: "\(unsupported) unsupported files")) }
+        if duplicates > 0 { parts.append(String(localized: "\(duplicates) files already in the queue")) }
+        if previousOutputs > 0 { parts.append(String(localized: "\(previousOutputs) already rounded images")) }
+        if inaccessible > 0 { parts.append(String(localized: "\(inaccessible) unreadable items")) }
+        guard !parts.isEmpty else { return added == 0 ? String(localized: "No supported images were found.") : nil }
+        let list = ListFormatter.localizedString(byJoining: parts)
+        return added == 0 ? String(localized: "No images added. Skipped \(list).") : String(localized: "Skipped \(list).")
     }
 
     // MARK: Removing items

@@ -24,7 +24,7 @@ struct QueueListView: View {
             Button("Show Rounded Image in Finder") { model.reveal(output) }
         }
         if item.status != .queued, item.status != .processing, item.info != nil {
-            Button(item.outputURL == nil ? "Retry" : "Process Again") { model.requeue(item) }
+            Button(item.outputURL == nil ? String(localized: "Retry") : String(localized: "Process Again")) { model.requeue(item) }
         }
         Divider()
         Button("Remove from Queue", role: .destructive) {
@@ -88,13 +88,13 @@ struct QueueRow: View {
     }
 
     static func summary(of info: ImageInfo) -> String {
-        "\(info.pixelWidth) × \(info.pixelHeight) · " + (info.isAnimatedGIF ? "GIF (first frame only)" : info.formatName)
+        "\(info.pixelWidth) × \(info.pixelHeight) · " + (info.isAnimatedGIF ? String(localized: "GIF (first frame only)") : info.formatName)
     }
 
     private var statusMessage: (text: String, isError: Bool)? {
         switch item.status {
         case .failed(let error): (error.localizedDescription, true)
-        case .completed(let output): ("Saved as \(output.lastPathComponent)", false)
+        case .completed(let output): (String(localized: "Saved as \(output.lastPathComponent)"), false)
         default: nil
         }
     }
@@ -156,9 +156,9 @@ struct StatusBadge: View {
 
     private var helpText: String {
         switch status {
-        case .queued: "Waiting to be processed"
-        case .processing: "Processing…"
-        case .completed: "Completed"
+        case .queued: String(localized: "Waiting to be processed")
+        case .processing: String(localized: "Processing…")
+        case .completed: String(localized: "Completed")
         case .failed(let error): error.localizedDescription
         }
     }

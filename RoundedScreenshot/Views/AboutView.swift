@@ -38,6 +38,7 @@ struct AboutView: View {
 
 struct SettingsView: View {
     @AppStorage(AppearancePreference.storageKey) private var appearance = AppearancePreference.system
+    @State private var language = AppLanguage.stored()
 
     var body: some View {
         Form {
@@ -48,9 +49,35 @@ struct SettingsView: View {
             Text("“System” follows the appearance set in System Settings.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            Divider()
+                .padding(.vertical, 6)
+
+            Picker("Language:", selection: $language) {
+                ForEach(AppLanguage.allCases) { Text($0.title).tag($0) }
+            }
+            .fixedSize()
+            .onChange(of: language) { language.save() }
+
+            if language != AppLanguage.atLaunch {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Restart Rounded Screenshot to use the new language.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Button("Restart Now") { AppLanguage.relaunch() }
+                        .controlSize(.small)
+                }
+            } else {
+                Text("“System Default” follows the language order in System Settings.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(24)
-        .frame(width: 380)
+        .frame(width: 400)
     }
 }
 
