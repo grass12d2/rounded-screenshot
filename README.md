@@ -74,4 +74,4 @@ swift Tools/GenerateIcon.swift RoundedScreenshot/AppIcon.icon/Assets
 
 ## License
 
-No license has been chosen yet.
+Released under the MIT License. See [LICENSE](LICENSE).
