@@ -3,3 +3,7 @@ build/
 DerivedData/
 xcuserdata/
 *.xcuserstate
+
+# Release packages
+*.dmg
+*.zip
